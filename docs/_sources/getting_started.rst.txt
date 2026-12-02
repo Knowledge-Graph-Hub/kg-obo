@@ -1,3 +1,10 @@
+.. warning::
+
+   **This project is no longer maintained and has been archived.**
+   KG-OBO has been superseded by `KG-Bioportal <https://github.com/ncbo/kg-bioportal>`__
+   (BioPortal, as a knowledge graph; `documentation <https://ncbo.github.io/kg-bioportal/>`__).
+   Please use KG-Bioportal for new work.
+
 Quick Start
 -----------
 

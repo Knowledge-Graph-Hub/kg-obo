@@ -1,5 +1,10 @@
 # KG-OBO
 
+> [!WARNING]
+> **This project is no longer maintained and has been archived.**
+> KG-OBO has been superseded by [KG-Bioportal](https://github.com/ncbo/kg-bioportal) (BioPortal, as a knowledge graph; docs [here](https://ncbo.github.io/kg-bioportal/)).
+> Please use KG-Bioportal for new work. This repository is kept read-only for reference.
+
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=Knowledge-Graph-Hub_kg-obo&metric=alert_status)](https://sonarcloud.io/dashboard?id=Knowledge-Graph-Hub_kg-obo)
 [![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=Knowledge-Graph-Hub_kg-obo&metric=sqale_rating)](https://sonarcloud.io/dashboard?id=Knowledge-Graph-Hub_kg-obo)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=Knowledge-Graph-Hub_kg-obo&metric=coverage)](https://sonarcloud.io/dashboard?id=Knowledge-Graph-Hub_kg-obo)
