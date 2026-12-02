@@ -2,7 +2,7 @@
 
 > [!WARNING]
 > **This project is no longer maintained and has been archived.**
-> KG-OBO has been superseded by [KG-Bioportal](https://github.com/ncbo/kg-bioportal), which transforms the ontologies in [BioPortal](https://bioportal.bioontology.org/), including nearly all OBO Foundry ontologies, into KGX nodes and edges.
+> KG-OBO has been superseded by [KG-Bioportal](https://github.com/ncbo/kg-bioportal), which transforms the ontologies in [BioPortal](https://bioportal.bioontology.org/), including nearly all active OBO Foundry ontologies, into KGX nodes and edges.
 > Its graphs are found and downloaded differently from KG-OBO's: see [Moving to KG-Bioportal](#moving-to-kg-bioportal) below.
 
 ## Moving to KG-Bioportal
@@ -45,7 +45,7 @@ The [KG-Bioportal README](https://github.com/ncbo/kg-bioportal#getting-the-graph
 
 ### OBO IDs that differ in BioPortal
 
-Most OBO Foundry ontologies use their ID in uppercase. These do not:
+Most OBO Foundry ontologies use their ID in uppercase (`zp` becomes `ZP`). These do not:
 
 | OBO Foundry ID | KG-Bioportal acronym |
 |---|---|
@@ -60,9 +60,21 @@ Most OBO Foundry ontologies use their ID in uppercase. These do not:
 | `wbls` | `WB-LS` |
 | `wbphenotype` | `WB-PHENOTYPE` |
 
-### OBO ontologies KG-Bioportal does not currently provide
+**Watch out for these:** in BioPortal, the uppercase form of these OBO IDs belongs to a *different* ontology. Using it will silently give you the wrong graph.
 
-KG-Bioportal runs on GitHub-hosted machines, so it skips the largest ontologies. As of its December 2026 index, these OBO Foundry ontologies have no KG-Bioportal graph because they are too large: `CHEBI`, `DRON`, `GAZ`, `NCBITAXON`, `NCIT`, `PR`, and `UPHENO`. `CMEO` has none because it is not in BioPortal. Check `onto_stats.yaml` for the current status and reason for any ontology.
+| OBO Foundry ontology | Use | Not (a different ontology) |
+|---|---|---|
+| `mro` (MHC Restriction Ontology) | `MHCRO` | `MRO` |
+| `pso` (Plant Stress Ontology) | `PLANTSO` | `PSO` (Patient Safety Ontology) |
+| `ro` (Relation Ontology) | `OBOREL` | `RO` (Radiomics Ontology) |
+| `trans` (Pathogen Transmission Ontology) | `PTRANS` | `TRANS` (Nurse Transitional) |
+
+These tables were checked against KG-Bioportal's December 2026 index for the 193 active OBO Foundry ontologies, by matching each ontology's IRI as well as its name. Obsolete and inactive OBO ontologies were not checked.
+
+### Graphs to handle differently
+
+- **`GEO`**: its base graph contains only the ontology header, because all of its content comes through imports. Use the full graph (`{print $3}` above).
+- **Not provided:** as of the December 2026 index, KG-Bioportal has graphs for 185 of the 193 active OBO Foundry ontologies. It skips the largest ones as too large or too costly to build on GitHub-hosted machines: `CHEBI`, `DRON`, `GAZ`, `NCBITAXON`, `NCIT`, `PR`, and `UPHENO`. `CMEO` is not in BioPortal. Check `onto_stats.yaml` for the current status of any ontology.
 
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=Knowledge-Graph-Hub_kg-obo&metric=alert_status)](https://sonarcloud.io/dashboard?id=Knowledge-Graph-Hub_kg-obo)
 [![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=Knowledge-Graph-Hub_kg-obo&metric=sqale_rating)](https://sonarcloud.io/dashboard?id=Knowledge-Graph-Hub_kg-obo)
