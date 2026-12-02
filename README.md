@@ -2,8 +2,67 @@
 
 > [!WARNING]
 > **This project is no longer maintained and has been archived.**
-> KG-OBO has been superseded by [KG-Bioportal](https://github.com/ncbo/kg-bioportal) (BioPortal, as a knowledge graph; docs [here](https://ncbo.github.io/kg-bioportal/)).
-> Please use KG-Bioportal for new work. This repository is kept read-only for reference.
+> KG-OBO has been superseded by [KG-Bioportal](https://github.com/ncbo/kg-bioportal), which transforms the ontologies in [BioPortal](https://bioportal.bioontology.org/), including nearly all OBO Foundry ontologies, into KGX nodes and edges.
+> Its graphs are found and downloaded differently from KG-OBO's: see [Moving to KG-Bioportal](#moving-to-kg-bioportal) below.
+
+## Moving to KG-Bioportal
+
+KG-Bioportal produces the same kind of output as KG-OBO (KGX TSV node and edge files, one graph per ontology), but it publishes them in a different place and a different layout.
+
+### What is different
+
+| | KG-OBO | KG-Bioportal |
+|---|---|---|
+| Where the graphs live | `https://kg-hub.berkeleybop.io/kg-obo/<id>/<version>/` | Assets on [GitHub Releases of ncbo/kg-bioportal](https://github.com/ncbo/kg-bioportal/releases) |
+| How to find one | Build the URL from the ontology ID and version | Look it up in the index file `graph_urls.tsv` (see below); the URL cannot be guessed |
+| Ontology IDs | OBO Foundry IDs, lowercase (`zp`, `fbbt`) | BioPortal acronyms, case-sensitive, mostly the uppercase OBO ID (`ZP`) but not always (see below) |
+| Versions | One directory per ontology version | The most recent build of each ontology, following its latest BioPortal submission; no per-version directories |
+| Graph archive | `<id>_kgx_tsv.tar.gz` | `<ACRONYM>.tar.gz` (base graph) and, for ontologies with imports, `<ACRONYM>_full.tar.gz` (imports merged in) |
+| Files inside | `<id>_kgx_tsv_nodes.tsv`, `<id>_kgx_tsv_edges.tsv` | `<ACRONYM>_nodes.tsv`, `<ACRONYM>_edges.tsv` (or `<ACRONYM>_full_nodes.tsv`, `<ACRONYM>_full_edges.tsv`) |
+| OBO JSON (`<id>_kgx.json`) | Provided | Not provided |
+| Index of graphs and stats | `tracking.yaml` | `graph_urls.tsv` (ID to URL) and `onto_stats.yaml` (status, counts, license, URLs) |
+
+### Getting a graph
+
+Every KG-Bioportal release carries the current `graph_urls.tsv`, so `releases/latest/download/graph_urls.tsv` always works. Look the ontology up there, then download the URL it gives. For example, where KG-OBO used:
+
+```
+$ wget https://kg-hub.berkeleybop.io/kg-obo/zp/2021-12-12/zp_kgx_tsv.tar.gz
+```
+
+KG-Bioportal uses:
+
+```bash
+BASE=https://github.com/ncbo/kg-bioportal/releases/latest/download
+URL=$(curl -sL "$BASE/graph_urls.tsv" | awk -F'\t' '$1=="ZP"{print $2}')
+curl -LO "$URL"
+tar xzf ZP.tar.gz      # gives ZP_nodes.tsv and ZP_edges.tsv
+```
+
+Use `{print $3}` instead of `{print $2}` for the full graph (the column is empty where none was built). Note that `releases/latest/download/ZP.tar.gz` does **not** work: each release holds only the graphs rebuilt in that run.
+
+The [KG-Bioportal README](https://github.com/ncbo/kg-bioportal#getting-the-graphs) explains base versus full graphs and the fields in `onto_stats.yaml`.
+
+### OBO IDs that differ in BioPortal
+
+Most OBO Foundry ontologies use their ID in uppercase. These do not:
+
+| OBO Foundry ID | KG-Bioportal acronym |
+|---|---|
+| `apollo_sv` | `APOLLO-SV` |
+| `fbbi` | `FBbi` |
+| `fbbt` | `FB-BT` |
+| `fbcv` | `FB-CV` |
+| `fbdv` | `FB-DV` |
+| `mod` | `PSIMOD` |
+| `to` | `PTO` |
+| `wbbt` | `WB-BT` |
+| `wbls` | `WB-LS` |
+| `wbphenotype` | `WB-PHENOTYPE` |
+
+### OBO ontologies KG-Bioportal does not currently provide
+
+KG-Bioportal runs on GitHub-hosted machines, so it skips the largest ontologies. As of its December 2026 index, these OBO Foundry ontologies have no KG-Bioportal graph because they are too large: `CHEBI`, `DRON`, `GAZ`, `NCBITAXON`, `NCIT`, `PR`, and `UPHENO`. `CMEO` has none because it is not in BioPortal. Check `onto_stats.yaml` for the current status and reason for any ontology.
 
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=Knowledge-Graph-Hub_kg-obo&metric=alert_status)](https://sonarcloud.io/dashboard?id=Knowledge-Graph-Hub_kg-obo)
 [![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=Knowledge-Graph-Hub_kg-obo&metric=sqale_rating)](https://sonarcloud.io/dashboard?id=Knowledge-Graph-Hub_kg-obo)
@@ -30,6 +89,8 @@ Ontologies are carefully designed to define specific relationships and their int
 KG-OBO takes care of this for you.
 
 ### How can KG-OBO graphs be used in a new project?
+
+*These are KG-OBO's original instructions, kept for reference. For new work, see [Moving to KG-Bioportal](#moving-to-kg-bioportal).*
 
 Individual versions of OBO ontology graphs [may be downloaded directly from KG-Hub](https://kg-hub.berkeleybop.io/kg-obo/). Each directory has the same identifier as on OBO Foundry. Inside a directory, each version has its own subdirectory, and each subdirectory contains:
 

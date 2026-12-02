@@ -3,7 +3,10 @@
    **This project is no longer maintained and has been archived.**
    KG-OBO has been superseded by `KG-Bioportal <https://github.com/ncbo/kg-bioportal>`__
    (BioPortal, as a knowledge graph; `documentation <https://ncbo.github.io/kg-bioportal/>`__).
-   Please use KG-Bioportal for new work.
+   KG-Bioportal covers nearly all OBO Foundry ontologies, but its graphs are
+   published as GitHub release assets, named by BioPortal acronym, and found
+   through an index file rather than a versioned URL. See
+   `Moving to KG-Bioportal <https://github.com/Knowledge-Graph-Hub/kg-obo#moving-to-kg-bioportal>`__ for how to switch.
 
 Quick Start
 -----------
