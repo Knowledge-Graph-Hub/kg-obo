@@ -7,7 +7,7 @@
 
 ## Moving to KG-Bioportal
 
-**The KG-OBO graphs at `https://kg-hub.berkeleybop.io/kg-obo/` will be removed.** Any code or documentation that downloads from there (including `kghub.io/kg-obo/` links) needs to move to KG-Bioportal.
+**The KG-OBO graphs at `https://kg-hub.berkeleybop.io/kg-obo/` will be removed before the end of 2026.** Any code or documentation that downloads from there (including `kghub.io/kg-obo/` links) needs to move to KG-Bioportal.
 
 KG-Bioportal produces the same kind of output as KG-OBO (KGX TSV node and edge files, one graph per ontology), but it publishes them in a different place and a different layout.
 

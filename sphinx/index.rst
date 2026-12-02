@@ -14,7 +14,8 @@ Welcome to kg-obo's documentation!
    KG-Bioportal covers nearly all OBO Foundry ontologies, but its graphs are
    published as GitHub release assets, named by BioPortal acronym, and found
    through an index file rather than a versioned URL. The KG-OBO graphs at
-   ``kg-hub.berkeleybop.io/kg-obo/`` will be removed. See
+   ``kg-hub.berkeleybop.io/kg-obo/`` will be removed before
+   the end of 2026. See
    `Moving to KG-Bioportal <https://github.com/Knowledge-Graph-Hub/kg-obo#moving-to-kg-bioportal>`__ for how to switch.
 
 A package to transform all OBO ontologies into KGX TSV format, and put the transformed graph in KGhub

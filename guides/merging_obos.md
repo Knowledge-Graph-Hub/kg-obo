@@ -1,7 +1,7 @@
 # Merging OBOs
 
 > **Note:** KG-OBO is no longer maintained and has been superseded by [KG-Bioportal](https://github.com/ncbo/kg-bioportal).
-> The `kg-hub.berkeleybop.io/kg-obo/` download URLs below are KG-OBO's and will be removed; to get the same graphs from KG-Bioportal, see [Moving to KG-Bioportal](https://github.com/Knowledge-Graph-Hub/kg-obo#moving-to-kg-bioportal).
+> The `kg-hub.berkeleybop.io/kg-obo/` download URLs below are KG-OBO's and will be removed before the end of 2026; to get the same graphs from KG-Bioportal, see [Moving to KG-Bioportal](https://github.com/Knowledge-Graph-Hub/kg-obo#moving-to-kg-bioportal).
 
 Why merge OBOs into a single graph? A snapshot of combined hierarchical relationships may be a necessary component of a knowledge graph, or it may simply be the most convenient (and more importantly, reproducible) way to share sets of related axioms. For example, projects may require both the [Phenotype And Trait Ontology (PATO)](https://obofoundry.org/ontology/pato.html) and the [Food Ontology (FOODON)](https://obofoundry.org/ontology/foodon.html). Or, you may require the conceptual relationships provided by the [Biological Imaging Methods Ontology (FBBI)](https://obofoundry.org/ontology/fbbi.html) and the [Basic Formal Ontology (BFO)](https://obofoundry.org/ontology/bfo.html).
 
